@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python → Android Project Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-robot"></i>
+                <h1>Python → Android Project Generator</h1>
+            </div>
+            <div class="theme-toggle">
+                <button id="themeToggle" aria-label="Toggle theme">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="card upload-card">
+                <div class="card-header">
+                    <i class="fas fa-upload"></i>
+                    <h2>Upload Python File</h2>
+                </div>
+                <div class="card-body">
+                    <div class="file-upload-area" id="dropArea">
+                        <i class="fas fa-file-code fa-3x"></i>
+                        <p>Drag & drop your Python file here or click to browse</p>
+                        <input type="file" id="pythonFile" accept=".py" hidden>
+                        <button class="btn btn-primary" id="browseBtn">
+                            <i class="fas fa-folder-open"></i> Browse Files
+                        </button>
+                        <p class="file-info">Max file size: 1MB • Only .py files</p>
+                    </div>
+                    
+                    <div class="file-preview" id="filePreview">
+                        <!-- File info will appear here -->
+                    </div>
+                    
+                    <div class="settings-section">
+                        <h3><i class="fas fa-cog"></i> Project Settings</h3>
+                        <div class="form-group">
+                            <label for="appTitle">
+                                <i class="fas fa-heading"></i> App Title
+                            </label>
+                            <input type="text" id="appTitle" placeholder="MyPythonApp">
+                        </div>
+                        <div class="form-group">
+                            <label for="packageName">
+                                <i class="fas fa-box"></i> Package Name
+                            </label>
+                            <input type="text" id="packageName" placeholder="org.test.pythonapp" value="org.test.pythonapp">
+                        </div>
+                        <div class="form-group">
+                            <label for="orientation">
+                                <i class="fas fa-mobile-alt"></i> Orientation
+                            </label>
+                            <select id="orientation">
+                                <option value="portrait">Portrait</option>
+                                <option value="landscape">Landscape</option>
+                                <option value="all">All (Both)</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card generation-card">
+                <div class="card-header">
+                    <i class="fas fa-bolt"></i>
+                    <h2>Generate Android Project</h2>
+                </div>
+                <div class="card-body">
+                    <button class="btn btn-generate" id="generateBtn" disabled>
+                        <i class="fas fa-android"></i> Generate Android Project ZIP
+                    </button>
+                    
+                    <div class="status-section">
+                        <h3><i class="fas fa-terminal"></i> Generation Log</h3>
+                        <div class="log-output" id="logOutput">
+                            <div class="log-entry">Ready to generate Android project...</div>
+                        </div>
+                        
+                        <div class="stats-bar" id="statsBar">
+                            <div class="stat">
+                                <span class="stat-label">File Size:</span>
+                                <span class="stat-value" id="fileSize">-</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Checksum:</span>
+                                <span class="stat-value" id="checksum">-</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-label">Time:</span>
+                                <span class="stat-value" id="generationTime">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card info-card">
+                <div class="card-header">
+                    <i class="fas fa-info-circle"></i>
+                    <h2>How to Build</h2>
+                </div>
+                <div class="card-body">
+                    <ol class="instructions">
+                        <li>Upload your Python (.py) file using the uploader above</li>
+                        <li>Click "Generate Android Project ZIP"</li>
+                        <li>Extract the downloaded ZIP file</li>
+                        <li>Open terminal in the extracted folder</li>
+                        <li>Run: <code>buildozer -v android debug</code></li>
+                        <li>Find your APK in the <code>bin/</code> directory</li>
+                    </ol>
+                    <div class="requirements">
+                        <h4><i class="fas fa-exclamation-triangle"></i> Requirements:</h4>
+                        <ul>
+                            <li>Buildozer installed locally</li>
+                            <li>Android SDK and NDK properly configured</li>
+                            <li>Python 3.x with Kivy dependencies</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>Made with <i class="fas fa-heart"></i> for Python developers | 
+               Runs entirely in your browser | 
+               Deploy on <i class="fab fa-github"></i> GitHub Pages</p>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
